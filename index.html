@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dhilhaar · Batch 2027–28</title>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Inter:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#050505;--card:#0f0f11;--line:#222;--red:#b3121f;--red2:#e5222f;--silver:#d9dbe0;--muted:#8b8e95;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:inherit}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--silver);font:15px/1.55 Inter,system-ui,sans-serif}
+.hero{text-align:center;padding:34px 16px 22px;background:radial-gradient(ellipse at 50% 0,#3a0509 0,transparent 65%)}
+.hero img{width:min(78vw,380px);height:auto;display:block;margin:0 auto}
+.hero p{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:20px;margin:6px 0 2px;color:var(--silver)}
+.hero b{font-family:'Pirata One',serif;font-weight:400;letter-spacing:.18em;color:var(--red2);font-size:18px}
+.ig{display:inline-block;margin-top:12px;padding:8px 18px;border:1px solid var(--red);border-radius:99px;color:var(--silver);text-decoration:none;font-weight:600;font-size:13px}
+.ig:hover{background:var(--red)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;justify-content:center;gap:4px;padding:10px 8px;background:rgba(5,5,5,.92);border-bottom:1px solid var(--line);overflow-x:auto}
+nav a{color:var(--muted);text-decoration:none;padding:7px 14px;border-radius:99px;white-space:nowrap;font-weight:600;font-size:13px}
+nav a.on{color:#fff;background:var(--red)}
+main{max-width:980px;margin:0 auto;padding:22px 14px 60px}
+section{display:none}section.on{display:block}
+h2{font:400 40px 'Pirata One',serif;margin:6px 0 2px;color:#fff}
+.sub{color:var(--muted);margin:0 0 16px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:18px}
+form{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:8px;margin-bottom:22px}
+input,textarea{width:100%;background:#000;border:1px solid #2c2c30;border-radius:8px;color:var(--silver);padding:10px;font:inherit}
+input[type=file]{padding:8px;color:var(--muted)}
+textarea{min-height:76px;resize:vertical}
+button{background:var(--red);color:#fff;border:0;border-radius:8px;padding:11px 16px;font:600 14px Inter,sans-serif;cursor:pointer}
+button:disabled{opacity:.5}
+.x{background:#222;padding:2px 9px;font-size:13px;float:right}
+.note{color:var(--muted);font-size:13px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.chips button{background:#161618;color:var(--silver);border:1px solid #2c2c30;padding:6px 13px;border-radius:99px;font-size:13px}
+.chips button.on{background:var(--red);border-color:var(--red)}
+.empty{color:var(--muted);text-align:center;padding:30px 0;font-style:italic}
+img.m,video.m{width:100%;display:block;border-radius:6px;background:#000;max-height:520px;object-fit:cover}
+/* journey */
+.tl{border-left:2px solid var(--red);margin-left:8px;padding-left:20px}
+.ev{position:relative;margin-bottom:28px}
+.ev:before{content:"";position:absolute;left:-28px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--red2);box-shadow:0 0 12px var(--red2)}
+.ev small{color:var(--red2);font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:12px}
+.ev h3{font:400 28px 'Pirata One',serif;margin:2px 0 6px;color:#fff}
+.ev p{margin:0 0 10px;white-space:pre-wrap}
+/* yearbook */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.pol{position:relative;aspect-ratio:3/4;background:#111;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.pol img{width:100%;height:100%;object-fit:cover;filter:grayscale(1);transition:.4s}
+.pol:hover img{filter:none}
+.ini{height:100%;display:flex;align-items:center;justify-content:center;font:400 64px 'Pirata One',serif;color:#2b2b2e;background:linear-gradient(160deg,#1a1a1d,#0a0a0b)}
+.nm{position:absolute;left:0;right:0;bottom:0;padding:30px 12px 10px;background:linear-gradient(transparent,#000 85%)}
+.nm b{display:block;font:400 20px 'Pirata One',serif;color:#fff}
+.nm i{font-family:'Cormorant Garamond',serif;font-size:16px;color:var(--silver)}
+.pol .x,.tile .x{position:absolute;top:6px;right:6px;z-index:2;float:none}
+/* vault */
+.mas{columns:2 180px;column-gap:12px}
+.tile{position:relative;break-inside:avoid;margin-bottom:12px;background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.tile img,.tile video{width:100%;display:block;cursor:zoom-in}
+.tile div{padding:8px 10px;font-size:13px}
+/* wall */
+.notes{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.post{background:#d9dbe0;color:#111;border-radius:3px;padding:16px;box-shadow:0 8px 20px #000;transform:rotate(-1deg)}
+.post:nth-child(3n+2){background:#cdbcbc;transform:rotate(1.2deg)}
+.post:nth-child(3n){background:#bfc2c9;transform:rotate(-.4deg)}
+.post b{color:#7a0b14;font-family:'Pirata One',serif;font-weight:400;font-size:22px}
+.post p{margin:4px 0 0;white-space:pre-wrap;font-family:'Cormorant Garamond',serif;font-size:19px;line-height:1.3}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.94);display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
+#lb img{max-width:100%;max-height:100%;border-radius:6px}
+.hero{position:relative;overflow:hidden}
+.hero>:not(#hs){position:relative}
+#hs{position:absolute;inset:0}
+#hs img{position:absolute;inset:0;width:100%;max-width:none;height:100%;object-fit:cover;filter:grayscale(1) brightness(.3);transition:opacity 1.4s;margin:0}
+#pre{position:fixed;inset:0;z-index:50;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;transition:opacity .6s}
+#pre b{font:400 54px 'Pirata One',serif;letter-spacing:.12em;color:var(--silver);animation:pu 1.2s ease-in-out infinite alternate}
+#pre span{color:var(--red2);font-size:13px}
+@keyframes pu{from{text-shadow:0 0 0 #000}to{text-shadow:0 0 22px var(--red)}}
+.bk{display:flex;flex-direction:column;align-items:center;gap:14px}
+#pgw{width:min(100%,340px)}
+.pg{width:100%;aspect-ratio:3/4.2;background:#101012;border:1px solid #2a2a2e;border-radius:6px 14px 14px 6px;box-shadow:-8px 8px 30px #000,inset 6px 0 14px #000;overflow:hidden;position:relative;transform-origin:left center}
+.fl{animation:fl .55s ease}
+@keyframes fl{from{transform:perspective(900px) rotateY(-70deg);opacity:.2}to{transform:none;opacity:1}}
+.cov{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(circle at 50% 30%,#4a060c,#0a0a0b 70%);padding:20px}
+.cov h3{font:400 52px 'Pirata One',serif;margin:0;color:#fff}
+.cov b{color:var(--red2);letter-spacing:.15em;font-size:13px}
+.bkn{display:flex;gap:12px;align-items:center}
+.mt{text-align:center}
+.mc{width:min(100%,240px);margin:10px auto 18px;min-height:260px;display:flex;flex-direction:column;justify-content:center}
+.shuf{font:400 38px 'Pirata One',serif;color:var(--red2);margin:0}
+iframe.m{width:100%;display:block;border-radius:6px}
+.lg{font:400 64px 'Pirata One',serif;margin:0;color:#d9dbe0;letter-spacing:.04em;text-shadow:0 2px 14px #000}
+.lg i{color:#e5222f;font-style:normal}
+</style>
+</head>
+<body>
+<div id="pre"><b>DHILHAAR</b><span>Loading memories…</span></div>
+<header class="hero"><div id="hs"></div>
+<h1 class="lg"><i>D</i>hilhaar</h1>
+<p id="tg">Memories we’ll always carry</p>
+<b>BATCH 2027–28</b><br>
+<a class="ig" id="ig" href="#" target="_blank" rel="noopener" hidden>Instagram</a>
+</header>
+<nav>
+<a href="#journey">Journey</a><a href="#yearbook">Batchmates</a><a href="#vault">Archive</a><a href="#book">Yearbook</a><a href="#wall">Wall</a><a href="#match">Match</a>
+</nav>
+<main>
+<section id="journey"></section><section id="yearbook"></section><section id="vault"></section><section id="wall"></section><section id="book"></section><section id="match"></section>
+<footer class="note" style="text-align:center;margin-top:40px">BATCH 2027–28 · All memories are preserved forever 🩸<br><a id="adm" href="#" style="color:#666">Admin login</a><form id="lg" hidden style="max-width:300px;margin:10px auto"><input type="email" placeholder="Admin email"><input type="password" placeholder="Password"><button>Login</button><span id="lgm"></span></form></footer>
+</main>
+<div id="lb"><img alt=""></div>
+<script>
+const CFG={
+journey:{t:'The Journey',s:'Our story, one chapter at a time.',f:[['title','Title'],['date','When (e.g. Orientation Day · Aug 2027)'],['text','What happened?',1]],media:1,btn:'Add to the journey',asc:1},
+yearbook:{t:'The Batchmates',s:'The faces behind Batch 2027–28.',f:[['name','Name'],['caption','Caption']],media:1,img:1,btn:'Add to the yearbook'},
+vault:{t:'The Archive',s:'Fleeting moments, frozen in time.',f:[['caption','Caption'],['cat','Category (e.g. Fest, Trip, Class)']],media:1,btn:'Add to the vault'},
+wall:{t:'Message Wall of Reflection',s:'Leave a note for the batch. Notes appear after admin approval.',f:[['name','Your name'],['text','Write something…',1]],btn:'Post on the wall'}
+};
+const DATA={},st={db:undefined,assets:undefined,admin:false};
+const $=s=>document.querySelector(s);
+function h(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+const okUrl=u=>typeof u==='string'&&u.startsWith('data:image/');
+function media(d,cls){
+  if(d.mtype==='yt'&&/^[\w-]{11}$/.test(d.media||'')){const f=h('iframe','m');f.src='https://www.youtube.com/embed/'+d.media;f.allowFullscreen=true;f.style.aspectRatio='16/9';f.style.border=0;return f}
+  if(!okUrl(d.media))return null;
+  const i=h('img',cls||'m');i.src=d.media;i.loading='lazy';i.alt=d.caption||d.title||'';
+  i.onclick=()=>{const lb=$('#lb');lb.firstElementChild.src=d.media;lb.style.display='flex'};return i;
+}
+function card(k,d){
+  let e;
+  if(k==='journey'){e=h('div','ev');if(d.date)e.append(h('small',0,d.date));e.append(h('h3',0,d.title||''));if(d.text)e.append(h('p',0,d.text));const m=media(d);if(m)e.append(m)}
+  else if(k==='yearbook'){e=h('div','pol');const m=media(d,'');if(m)e.append(m);else e.append(h('div','ini',(d.name||'?').split(/\s+/).map(w=>w[0]).join('').slice(0,3).toUpperCase()));const o=h('div','nm');o.append(h('b',0,d.name||''));if(d.caption)o.append(h('i',0,d.caption));e.append(o)}
+  else if(k==='vault'){e=h('div','tile');const m=media(d,'');if(m)e.append(m);if(d.caption)e.append(h('div',0,d.caption))}
+  else{e=h('div','post');e.append(h('b',0,d.name||'Someone'),h('p',0,d.text||''));}
+  if(st.admin){const x=h('button','x','✕');x.title='Delete';x.onclick=()=>{if(x.dataset.s){st.db.doc(k+'/'+d.id).delete()}else{x.dataset.s=1;x.textContent='Sure?';setTimeout(()=>{x.textContent='✕';delete x.dataset.s},3000)}};e.prepend(x)}
+  if(st.admin&&!d.ok){const a=h('button',0,'Approve');a.type='button';a.onclick=()=>st.db.doc(k+'/'+d.id).update({ok:true});e.append(h('p','note','Pending approval'),a)}
+  return e;
+}
+function build(k){
+  const c=CFG[k],sec=$('#'+k);sec.replaceChildren(h('h2',0,c.t),h('p','sub',c.s));
+  const form=h('form'),inp={};
+  c.f.forEach(([n,p,ta])=>{const i=h(ta?'textarea':'input');i.placeholder=p;i.maxLength=ta?1500:120;inp[n]=i;form.append(i)});
+  let file;
+  if(c.media){file=h('input');file.type='file';file.accept='image/*';form.append(file);if(!c.img){const v=h('input');v.placeholder='YouTube video link (optional)';v.id='v-'+k;form.append(v)}}
+  const b=h('button',0,c.btn),msg=h('div','note');b.type='submit';form.append(b,msg);
+  form.onsubmit=async ev=>{
+    ev.preventDefault();const row={ts:Date.now(),ok:!!st.admin};let any=false;
+    for(const n in inp){row[n]=inp[n].value.trim();if(row[n])any=true}
+    const f=file&&file.files[0];const vu=($('#v-'+k)||{}).value||'';const ym=vu.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/);if(!any&&!f&&!ym){msg.textContent='Add something first.';return}
+    b.disabled=true;msg.textContent=f?'Uploading… please wait':'Posting…';
+    try{
+      if(f){row.media=await shrink(f);row.mtype='image';if(row.media.length>950000)throw new Error('Photo too big, try another.')}else if(ym){row.media=ym[1];row.mtype='yt'}
+      await st.db.collection(k).add(row);form.reset();msg.textContent=st.admin?'Posted ✓':'Sent! It will appear after admin approval.';
+    }catch(e){msg.textContent='Could not post: '+(e&&e.message||'try again')}
+    b.disabled=false;
+  };
+  form.id='f-'+k;form.hidden=true;
+  const list=h('div',{journey:'tl',yearbook:'grid',vault:'mas',wall:'notes'}[k]);list.id='l-'+k;
+  const ch=h('div','chips');ch.id='chips';
+  sec.append(form,...(k==='vault'?[ch]:[]),h('div','note empty','Loading…'),list);
+  sec.querySelector('.empty').id='e-'+k;
+}
+function render(k){
+  const l=$('#l-'+k),e=$('#e-'+k);let rows=DATA[k]||[];
+  if(k==='vault'){
+    const cats=['All',...new Set(rows.map(r=>r.cat).filter(Boolean))];
+    if(!cats.includes(st.cat))st.cat='All';
+    const c=$('#chips');
+    c.replaceChildren(...cats.map(n=>{const b=h('button',n===st.cat?'on':'',n);b.type='button';b.onclick=()=>{st.cat=n;render('vault')};return b}));
+    const s=h('button',st.old?'':'on',st.old?'Oldest first':'Newest first');s.type='button';s.onclick=()=>{st.old=!st.old;render('vault')};c.append(s);
+    rows=rows.filter(r=>st.cat==='All'||r.cat===st.cat);if(st.old)rows=[...rows].reverse();
+  }
+  rows=rows.filter(r=>st.admin||r.ok);
+  l.replaceChildren(...rows.map(d=>card(k,d)));
+  e.textContent=rows.length?'':'Nothing here yet. Be the first to add a memory.';e.hidden=!!rows.length;
+}
+function route(){
+  const k=['journey','yearbook','vault','book','wall','match'].includes(location.hash.slice(1))?location.hash.slice(1):'journey';
+  document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===k));
+  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+k));
+}
+function setIg(url){const a=$('#ig');if(/^https:\/\//.test(url||'')){a.href=url;a.hidden=false}}
+function igAdmin(){
+  const w=h('form','igadm');const i=h('input');i.placeholder='Paste your Instagram profile link (https://…)';const b=h('button',0,'Save Instagram link');b.type='submit';
+  w.append(i,b);w.onsubmit=e=>{e.preventDefault();if(/^https:\/\//.test(i.value.trim())){st.db.doc('settings/main').set({ig:i.value.trim(),ok:true});i.value=''}};
+  $('#vault').querySelector('.sub').after(h('p','note igadm','Admin: set the Instagram button shown on top.'),w);
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#lb').style.display='none'});
+$('#lb').onclick=()=>{$('#lb').style.display='none'};
+function pages(){return ['cover',...(DATA.yearbook||[])]}
+function renderBook(){
+  const el=$('#pgw');if(!el)return;const P=pages();st.pg=Math.max(0,Math.min(st.pg||0,P.length-1));const p=P[st.pg];let e;
+  if(p==='cover'){e=h('div','pg fl');const c=h('div','cov');c.append(h('b',0,'BATCH 2027–28'),h('h3',0,'Dhilhaar'),h('p','note','Tap Next to flip the pages'));e.append(c)}
+  else{e=card('yearbook',p);e.classList.add('pg','fl')}
+  el.replaceChildren(e);$('#pgn').textContent=(st.pg+1)+' / '+P.length;
+}
+function buildBook(){
+  const s=$('#book');const w=h('div','bk'),pw=h('div');pw.id='pgw';
+  const nv=h('div','bkn'),a=h('button',0,'← Back'),n=h('button',0,'Next →'),c=h('span','note','1 / 1');c.id='pgn';a.type=n.type='button';
+  a.onclick=()=>{st.pg=(st.pg||0)-1;renderBook()};n.onclick=()=>{st.pg=(st.pg||0)+1;renderBook()};
+  nv.append(a,c,n);w.append(pw,nv);s.replaceChildren(h('h2',0,'The Yearbook'),h('p','sub','Flip through the pages of our shared journey.'),w);renderBook();
+}
+function buildMatch(){
+  const s=$('#match');const w=h('div','mt'),box=h('div','mc'),b=h('button',0,'Find my match');b.type='button';
+  const msg=['Written in the stars, and on the back bench.','The one who shares your snacks.','Your partner for every bunk.'];
+  const pick=()=>{const P=DATA.yearbook||[];return P[Math.floor(Math.random()*P.length)]};
+  b.onclick=()=>{if(!(DATA.yearbook||[]).length){box.textContent='Add batchmates first.';return}b.disabled=true;let n=0;
+    const t=setInterval(()=>{box.replaceChildren(h('h3','shuf',pick().name||'?'));if(++n>14){clearInterval(t);box.replaceChildren(card('yearbook',pick()),h('p','note',msg[Math.floor(Math.random()*msg.length)]));b.disabled=false;b.textContent='Try again'}},110)};
+  w.append(box,b);s.replaceChildren(h('h2',0,'Find Your Match'),h('p','sub','Who’s your classmate soulmate?'),w);
+}
+let hi=0;
+function heroSlides(){const im=(DATA.vault||[]).filter(d=>d.mtype!=='video'&&okUrl(d.media)).slice(0,5);hi=0;
+  $('#hs').replaceChildren(...im.map((d,i)=>{const x=h('img');x.src=d.media;x.alt='';x.style.opacity=i?0:1;return x}))}
+const LINES=['Memories we’ll always carry','One class. One family. Forever.','Every bench held a story.'];let li=0;
+setInterval(()=>{li=(li+1)%LINES.length;$('#tg').textContent=LINES[li];const a=[...$('#hs').children];if(a.length>1){hi=(hi+1)%a.length;a.forEach((x,i)=>x.style.opacity=i===hi?1:0)}},4000);
+setTimeout(()=>{const p=$('#pre');p.style.opacity=0;setTimeout(()=>p.remove(),700)},1400);
+Object.keys(CFG).forEach(build);buildBook();buildMatch();route();addEventListener('hashchange',route);
+function shrink(f){return new Promise((ok,no)=>{const i=new Image(),u=URL.createObjectURL(f);i.onload=()=>{const k=Math.min(1,900/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.72))};i.onerror=()=>no(new Error('Could not read photo'));i.src=u})}
+const firebaseConfig={
+  apiKey:"AIzaSyDBaqrTxvzdH0QRvIFkin75ysfrzY2nRjo",
+  authDomain:"dhilhaar.firebaseapp.com",
+  projectId:"dhilhaar",
+  storageBucket:"dhilhaar.firebasestorage.app",
+  messagingSenderId:"77417034875",
+  appId:"1:77417034875:web:1039dd13ef6989a5471ede"
+};
+firebase.initializeApp(firebaseConfig);
+const fdb=firebase.firestore();st.db=fdb;
+let unsubs=[];
+function sub(){
+  unsubs.forEach(f=>f());unsubs=[];
+  Object.keys(CFG).forEach(k=>{
+    $('#f-'+k).hidden=false;
+    let q=fdb.collection(k);if(!st.admin)q=q.where('ok','==',true);
+    unsubs.push(q.onSnapshot(s=>{
+      DATA[k]=s.docs.map(d=>({id:d.id,...d.data()})).sort((x,y)=>CFG[k].asc?x.ts-y.ts:y.ts-x.ts);
+      render(k);if(k==='yearbook')renderBook();if(k==='vault')heroSlides();
+    },()=>{$('#e-'+k).textContent='Could not load right now.'}));
+  });
+  unsubs.push(fdb.doc('settings/main').onSnapshot(s=>{const d=s.exists?s.data():null;setIg(d&&d.ig)},()=>{}));
+}
+firebase.auth().onAuthStateChanged(u=>{
+  st.admin=!!u;sub();$('#adm').textContent=u?'Admin logout':'Admin login';
+  document.querySelectorAll('.igadm').forEach(e=>e.remove());if(u)igAdmin();
+});
+$('#adm').onclick=e=>{e.preventDefault();if(firebase.auth().currentUser){firebase.auth().signOut();return}$('#lg').hidden=!$('#lg').hidden};
+$('#lg').onsubmit=e=>{e.preventDefault();const [m,p]=$('#lg').querySelectorAll('input');
+  firebase.auth().signInWithEmailAndPassword(m.value.trim(),p.value).then(()=>{$('#lg').hidden=true}).catch(()=>{$('#lgm').textContent='Wrong email or password'})};
+</script>
+</body>
+</html>
