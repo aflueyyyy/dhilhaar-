@@ -7,7 +7,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Special+Elite&family=Caveat:wght@500;700&family=Inter:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Special+Elite&family=Great+Vibes&family=Caveat:wght@500;700&family=Inter:wght@400;600&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#050505;--card:#0f0f11;--line:#222;--red:#b3121f;--red2:#e5222f;--silver:#d9dbe0;--muted:#8b8e95;--paper:#f1eee8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:inherit}
@@ -96,10 +96,20 @@ iframe.m,video.m{width:100%;display:block;background:#000}
 .post .note{color:#555}
 #lb{position:fixed;inset:0;background:rgba(0,0,0,.94);display:none;align-items:center;justify-content:center;z-index:45;padding:16px}
 #lb img{max-width:100%;max-height:100%;border-radius:6px}
-#pre{position:fixed;inset:0;z-index:50;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;transition:opacity .6s}
-#pre b{font:400 54px 'Pirata One',serif;letter-spacing:.12em;color:var(--silver);animation:pu 1.2s ease-in-out infinite alternate}
-#pre span{color:var(--red2);font:13px 'Special Elite',monospace}
-@keyframes pu{from{text-shadow:0 0 0 #000}to{text-shadow:0 0 22px var(--red)}}
+#wl{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:#000;transition:opacity .8s;overflow:hidden}
+.wbg{position:absolute;inset:-24px;background:#120508 url(school.jpg) center/cover;filter:blur(7px) brightness(.45)}
+.wt{position:absolute;top:calc(22px + env(safe-area-inset-top,0px));z-index:2;font:13px 'Special Elite',monospace;letter-spacing:.18em;color:var(--silver);line-height:1.5}
+.wt b{display:block;font:400 26px 'Pirata One',serif;letter-spacing:.1em;color:#fff}
+.wt.l{left:20px}.wt.r{right:20px;text-align:right}
+.wc{position:relative;z-index:2;text-align:center;padding:20px}
+.wc p{font:italic 22px 'Cormorant Garamond',serif;margin:8px 0 22px}
+.wc button{padding:14px 30px;font-size:15px;border-radius:99px;letter-spacing:.06em}
+.ev{opacity:0;transform:scale(.9);transition:opacity 1.5s ease,transform 2s cubic-bezier(.2,.7,.2,1)}
+.ev.rv{opacity:1;transform:none}
+.zw{overflow:hidden}
+.zw img{animation:sz 16s ease-in-out infinite alternate}
+@keyframes sz{from{transform:scale(1)}to{transform:scale(1.12)}}
+.ah{font:400 26px 'Pirata One',serif;color:#fff;margin:22px 0 8px}
 .stage{position:relative;overflow:hidden;background:#000;border:8px solid var(--paper);aspect-ratio:4/5;width:min(100%,380px);margin:0 auto;cursor:pointer;box-shadow:0 12px 30px #000}
 .sl{position:absolute;inset:0;animation:fi .9s}
 .sl img{width:100%;height:100%;object-fit:cover;filter:sepia(.25);animation:kb 6s ease-out forwards}
@@ -127,12 +137,14 @@ iframe.m,video.m{width:100%;display:block;background:#000}
 #md form{width:min(100%,340px);margin:0}
 #md h3{font:400 30px 'Pirata One',serif;margin:0;color:#fff}
 #md a{color:var(--muted);font-size:13px;text-align:center;cursor:pointer}
-footer{text-align:center;margin-top:44px;font:13px 'Special Elite',monospace}
+footer{text-align:center;margin-top:50px;padding-bottom:10px}
+.sig{display:block;font:400 38px 'Great Vibes',cursive;color:var(--silver);text-shadow:0 2px 12px #000}
+footer small{display:block;margin-top:4px;font:11px 'Special Elite',monospace;letter-spacing:.3em;color:var(--muted)}
 </style>
 </head>
 <body>
 <div id="tb"><span id="who"></span><button id="bsu">Sign up</button><button id="bad">Admin login</button><button id="lo" hidden>Logout</button></div>
-<div id="pre"><b>DHILHAAR</b><span>Loading memories…</span></div>
+<div id="wl"><div class="wbg"></div><div class="wt l">BATCH<b>2027–28</b></div><div class="wt r">CLASS MEMORIES<b>Dhilhaar</b></div><div class="wc"><div class="lgw"><img src="logo.jpg" alt="Dhilhaar" onload="this.nextElementSibling.hidden=true" onerror="this.remove()"><h1 class="lg"><i>D</i>hilhaar</h1></div><p>Memories we’ll always carry</p><button id="wgo" disabled>Loading…</button></div></div>
 <header class="hero"><div id="hs"></div>
 <div class="lgw"><img src="logo.jpg" alt="Dhilhaar" onload="this.nextElementSibling.hidden=true" onerror="this.remove()"><h1 class="lg"><i>D</i>hilhaar</h1></div>
 <p id="tg">Memories we’ll always carry</p>
@@ -141,12 +153,11 @@ footer{text-align:center;margin-top:44px;font:13px 'Special Elite',monospace}
 <div id="lk"></div>
 </header>
 <nav>
-<a href="#journey">Journey</a><a href="#yearbook">Batchmates</a><a href="#vault">Archive</a><a href="#book">Yearbook</a><a href="#wall">Wall</a><a href="#match">Match</a>
+<a href="#journey">Journey</a><a href="#yearbook">Batchmates</a><a href="#vault">Archive</a><a href="#book">Yearbook</a><a href="#wall">Wall</a><a href="#match">Match</a><a href="#admin" id="nadm" hidden>Admin</a>
 </nav>
 <main>
-<div id="abx"></div>
-<section id="journey"></section><section id="yearbook"></section><section id="vault"></section><section id="wall"></section><section id="book"></section><section id="match"></section>
-<footer class="note">BATCH 2027–28 · All memories are preserved forever 🩸</footer>
+<section id="journey"></section><section id="yearbook"></section><section id="vault"></section><section id="wall"></section><section id="book"></section><section id="match"></section><section id="admin"></section>
+<footer><span class="sig">Memories, preserved forever</span><small>BATCH 2027–28 · DHILHAAR</small></footer>
 </main>
 <div id="lb"><img alt=""></div>
 <div id="rc"><button class="cl" id="rcx">✕ Close</button><div class="stage" id="rcs"></div></div>
@@ -165,6 +176,8 @@ const $=s=>document.querySelector(s);
 function h(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
 function head(t,s,n){const d=h('div','sh');d.append(h('small',0,'CHAPTER 0'+n),h('h2',0,t),h('p','sub',s),h('i','rule'));return d}
 const okUrl=u=>typeof u==='string'&&u.startsWith('data:image/');
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('rv');io.unobserve(x.target)}}),{threshold:.12}):null;
+function reveal(){document.querySelectorAll('#l-journey .ev').forEach(e=>io?io.observe(e):e.classList.add('rv'))}
 function zoom(src){const lb=$('#lb');lb.firstElementChild.src=src;lb.style.display='flex'}
 function media(d,cls){
   if(d.mtype==='yt'&&/^[\w-]{11}$/.test(d.media||'')){const f=h('iframe','m');f.src='https://www.youtube.com/embed/'+d.media;f.allowFullscreen=true;f.style.aspectRatio='16/9';f.style.border=0;return f}
@@ -185,7 +198,7 @@ function card(k,d,plain){
   if(k==='journey'){
     e=h('div','ev');if(d.date)e.append(h('small',0,d.date));
     const m=media(d),r=h('div','row'+(m?' two':'')),tx=h('div');tx.append(h('h3',0,d.title||''));if(d.text)tx.append(h('p',0,d.text));
-    if(m){const w=h('div','pola');w.append(m);if(d.imgs&&d.imgs.length>1){const t=h('div','thumbs');d.imgs.slice(1).forEach(s=>{if(okUrl(s)){const i=h('img');i.src=s;i.onclick=()=>zoom(s);t.append(i)}});w.append(t)}r.append(w)}
+    if(m){const w=h('div','pola'),zw=h('div','zw');zw.append(m);w.append(zw);if(d.imgs&&d.imgs.length>1){const t=h('div','thumbs');d.imgs.slice(1).forEach(s=>{if(okUrl(s)){const i=h('img');i.src=s;i.onclick=()=>zoom(s);t.append(i)}});w.append(t)}r.append(w)}
     r.append(tx);e.append(r)}
   else if(k==='yearbook'){e=h('div','pol');const m=media(d,'');if(m)e.append(m);else e.append(h('div','ini',(d.name||'?').split(/\s+/).map(w=>w[0]).join('').slice(0,3).toUpperCase()));const o=h('div','nm');o.append(h('b',0,d.name||''));if(d.caption)o.append(h('i',0,d.caption));e.append(o)}
   else if(k==='vault'){e=h('div','tile');const m=media(d,'');if(m)e.append(m);if(d.caption||d.cat){const c=h('div');if(d.cat)c.append(h('em',0,d.cat));c.append(document.createTextNode(d.caption||''));e.append(c)}}
@@ -235,7 +248,7 @@ function mkForm(k,d){
     catch(e){msg.textContent='Could not save: '+(e&&e.message||'try again')}
     b.disabled=false;
   };
-  if(!d){form.id='f-'+k;form.hidden=true}
+  if(!d)form.id='f-'+k;
   return form;
 }
 function build(k){
@@ -243,7 +256,7 @@ function build(k){
   const list=h('div',{journey:'tl',yearbook:'grid',vault:'mas',wall:'notes'}[k]);list.id='l-'+k;
   const ch=h('div','chips');ch.id='chips';
   const em=h('div','note empty','Loading…');em.id='e-'+k;
-  sec.replaceChildren(head(c.t,c.s,c.n),mkForm(k),...(k==='vault'?[ch]:[]),em,list);
+  sec.replaceChildren(head(c.t,c.s,c.n),...(k==='wall'?[mkForm(k)]:[]),...(k==='vault'?[ch]:[]),em,list);
 }
 function render(k){
   const l=$('#l-'+k),e=$('#e-'+k);let rows=DATA[k]||[];
@@ -257,12 +270,13 @@ function render(k){
   }
   rows=rows.filter(r=>st.admin||r.ok);
   l.replaceChildren(...rows.map(d=>card(k,d)));
-  e.textContent=rows.length?'':(k==='wall'?'Be the first to leave a note.':(st.admin?'Nothing here yet. Add the first one above.':'Memories will appear here soon.'));e.hidden=!!rows.length;
+  e.textContent=rows.length?'':(k==='wall'?'Be the first to leave a note.':(st.admin?'Nothing here yet. Add the first one from the Admin tab.':'Memories will appear here soon.'));e.hidden=!!rows.length;
+  if(k==='journey')reveal();
   const n=a=>(DATA[a]||[]).filter(r=>st.admin||r.ok).length;
   $('#stats').textContent=n('yearbook')+' BATCHMATES · '+(n('vault')+n('journey'))+' MEMORIES · '+n('wall')+' NOTES';
 }
 function route(){
-  const k=['journey','yearbook','vault','book','wall','match'].includes(location.hash.slice(1))?location.hash.slice(1):'journey';
+  const ks=['journey','yearbook','vault','book','wall','match'];if(st.admin)ks.push('admin');const k=ks.includes(location.hash.slice(1))?location.hash.slice(1):'journey';
   document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===k));
   document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+k));
 }
@@ -279,7 +293,7 @@ function linksAdmin(){
   LK.forEach(([k,,p])=>{const i=h('input');i.placeholder=p;i.value=(st.links||{})[k]||'';inp[k]=i;w.append(i)});
   const b=h('button',0,'Save links');b.type='submit';w.append(b);
   w.onsubmit=e=>{e.preventDefault();const o={ok:true};for(const k in inp)o[k]=inp[k].value.trim();st.db.doc('settings/main').set(o).then(()=>{b.textContent='Saved ✓';setTimeout(()=>b.textContent='Save links',1500)})};
-  $('#abx').replaceChildren(w);
+  const bx=$('#abx');if(bx)bx.replaceChildren(w);
 }
 /* recap yearbook */
 let RC={stop(){},toggle(){}};
@@ -333,10 +347,19 @@ function heroSlides(){const im=(DATA.vault||[]).filter(d=>(st.admin||d.ok)&&okUr
   $('#hs').replaceChildren(...im.map((d,i)=>{const x=h('img');x.src=d.media;x.alt='';x.style.opacity=i?0:1;return x}))}
 const LINES=['Memories we’ll always carry','One class. One family. Forever.','Every bench held a story.'];let li=0;
 setInterval(()=>{li=(li+1)%LINES.length;$('#tg').textContent=LINES[li];const a=[...$('#hs').children];if(a.length>1){hi=(hi+1)%a.length;a.forEach((x,i)=>x.style.opacity=i===hi?1:0)}},4000);
-setTimeout(()=>{const p=$('#pre');p.style.opacity=0;setTimeout(()=>p.remove(),700)},1400);
+function ready(){const b=$('#wgo');if(b&&b.disabled){b.disabled=false;b.textContent='Enter the Journey'}}
+setTimeout(ready,4000);
+$('#wgo').onclick=()=>{location.hash='#journey';const w=$('#wl');w.style.opacity=0;setTimeout(()=>w.remove(),800);try{sessionStorage.dw=1}catch(e){}};
+try{if(sessionStorage.dw)$('#wl').remove()}catch(e){}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#lb').style.display='none'});
 $('#lb').onclick=()=>{$('#lb').style.display='none'};
-Object.keys(CFG).forEach(build);buildBook();buildMatch();route();
+function buildAdmin(){
+  const s=$('#admin'),fs=[];
+  [['journey','Add to the Journey'],['yearbook','Add a batchmate'],['vault','Add to the Archive']].forEach(([k,t])=>{fs.push(h('h3','ah',t),mkForm(k))});
+  const bx=h('div');bx.id='abx';
+  s.replaceChildren(head('Admin','Only you can see this page.',0),...fs,h('h3','ah','Social links'),bx);
+}
+Object.keys(CFG).forEach(build);buildAdmin();buildBook();buildMatch();route();
 addEventListener('hashchange',()=>{route();$('nav').scrollIntoView()});
 function shrink(f,max,q){return new Promise((ok,no)=>{const i=new Image(),u=URL.createObjectURL(f);i.onload=()=>{const k=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',q))};i.onerror=()=>no(new Error('Could not read photo'));i.src=u})}
 /* firebase */
@@ -355,20 +378,19 @@ async function isAdm(){try{await fdb.doc('adm/x').get();return true}catch(e){ret
 function sub(){
   unsubs.forEach(f=>f());unsubs=[];
   Object.keys(CFG).forEach(k=>{
-    $('#f-'+k).hidden=!(st.admin||k==='wall');
     let q=fdb.collection(k);if(!st.admin)q=q.where('ok','==',true);
     unsubs.push(q.onSnapshot(s=>{
       DATA[k]=s.docs.map(d=>({id:d.id,...d.data()})).sort((x,y)=>CFG[k].asc?x.ts-y.ts:y.ts-x.ts);
-      render(k);if(k==='yearbook'||k==='vault'||k==='journey')renderBook();if(k==='vault')heroSlides();
+      render(k);if(k==='yearbook'||k==='vault'||k==='journey')renderBook();if(k==='vault')heroSlides();if(k==='journey')ready();
     },()=>{$('#e-'+k).textContent='Could not load right now.'}));
   });
   unsubs.push(fdb.doc('settings/main').onSnapshot(s=>{setLinks(s.exists?s.data():null);if(st.admin)linksAdmin()},()=>{}));
   const wi=$('#f-wall input');if(wi&&!wi.value&&st.user&&st.user.displayName)wi.value=st.user.displayName;
-  if(!st.admin)$('#abx').replaceChildren();
+  const bx=$('#abx');if(bx&&!st.admin)bx.replaceChildren();
 }
 function ui(){
   const u=st.user;$('#bsu').hidden=!!u;$('#bad').hidden=!!u;$('#lo').hidden=!u;
-  $('#who').textContent=u?(st.admin?'ADMIN':'Hi, '+(u.displayName||'member')):'';
+  $('#who').textContent=u?(st.admin?'ADMIN':'Hi, '+(u.displayName||'member')):'';$('#nadm').hidden=!st.admin;route();
 }
 firebase.auth().onAuthStateChanged(async u=>{st.user=u;st.admin=u?await isAdm():false;sub();ui()});
 $('#lo').onclick=()=>firebase.auth().signOut();
