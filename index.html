@@ -1,24 +1,28 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Dhilhaar · Batch 2027–28</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>DHILHAAR — Batch Memory Vault</title>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Inter:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;600&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#050505;--card:#0f0f11;--line:#222;--red:#b3121f;--red2:#e5222f;--silver:#d9dbe0;--muted:#8b8e95;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:inherit}
 html{scroll-padding-top:70px}
-body{margin:0;background:var(--bg);color:var(--silver);font:15px/1.55 Inter,system-ui,sans-serif}
-.hero{text-align:center;padding:34px 16px 22px;background:radial-gradient(ellipse at 50% 0,#3a0509 0,transparent 65%)}
-.hero img{width:min(78vw,380px);height:auto;display:block;margin:0 auto}
+body{margin:0;background:var(--bg);color:var(--silver);font:15px/1.55 Inter,system-ui,sans-serif;overflow-x:hidden}
+.hero{text-align:center;padding:34px 16px 22px;background:radial-gradient(ellipse at 50% 0,#3a0509 0,transparent 65%);position:relative;overflow:hidden}
+.hero>:not(#hs){position:relative}
+#hs{position:absolute;inset:0}
+#hs img{position:absolute;inset:0;width:100%;max-width:none;height:100%;object-fit:cover;filter:grayscale(1) brightness(.3);transition:opacity 1.4s;margin:0}
+.hero img.logo-img{width:min(78vw,380px);height:auto;display:block;margin:0 auto}
 .hero p{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:20px;margin:6px 0 2px;color:var(--silver)}
 .hero b{font-family:'Pirata One',serif;font-weight:400;letter-spacing:.18em;color:var(--red2);font-size:18px}
-.ig{display:inline-block;margin-top:12px;padding:8px 18px;border:1px solid var(--red);border-radius:99px;color:var(--silver);text-decoration:none;font-weight:600;font-size:13px}
-.ig:hover{background:var(--red)}
+.soc-bar{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px}
+.ig{display:inline-block;padding:8px 18px;border:1px solid var(--red);border-radius:99px;color:var(--silver);text-decoration:none;font-weight:600;font-size:13px;background:rgba(15,15,17,.65);transition:.2s}
+.ig:hover{background:var(--red);color:#fff}
 nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;justify-content:center;gap:4px;padding:10px 8px;background:rgba(5,5,5,.92);border-bottom:1px solid var(--line);overflow-x:auto}
 nav a{color:var(--muted);text-decoration:none;padding:7px 14px;border-radius:99px;white-space:nowrap;font-weight:600;font-size:13px}
 nav a.on{color:#fff;background:var(--red)}
@@ -30,23 +34,25 @@ form{background:var(--card);border:1px solid var(--line);border-radius:12px;padd
 input,textarea{width:100%;background:#000;border:1px solid #2c2c30;border-radius:8px;color:var(--silver);padding:10px;font:inherit}
 input[type=file]{padding:8px;color:var(--muted)}
 textarea{min-height:76px;resize:vertical}
-button{background:var(--red);color:#fff;border:0;border-radius:8px;padding:11px 16px;font:600 14px Inter,sans-serif;cursor:pointer}
+button{background:var(--red);color:#fff;border:0;border-radius:8px;padding:11px 16px;font:600 14px Inter,sans-serif;cursor:pointer;transition:.2s}
+button:hover{background:var(--red2)}
 button:disabled{opacity:.5}
-.x{background:#222;padding:2px 9px;font-size:13px;float:right}
+.adm-ctrls{position:absolute;top:8px;right:8px;z-index:3;display:flex;gap:5px}
+.x,.ed{background:rgba(20,20,24,.92);border:1px solid #333;padding:3px 9px;font-size:12px;border-radius:6px;color:#fff}
+.ed:hover{background:#2563eb;border-color:#2563eb}
+.x:hover{background:var(--red);border-color:var(--red)}
 .note{color:var(--muted);font-size:13px}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
 .chips button{background:#161618;color:var(--silver);border:1px solid #2c2c30;padding:6px 13px;border-radius:99px;font-size:13px}
 .chips button.on{background:var(--red);border-color:var(--red)}
 .empty{color:var(--muted);text-align:center;padding:30px 0;font-style:italic}
 img.m,video.m{width:100%;display:block;border-radius:6px;background:#000;max-height:520px;object-fit:cover}
-/* journey */
 .tl{border-left:2px solid var(--red);margin-left:8px;padding-left:20px}
-.ev{position:relative;margin-bottom:28px}
+.ev{position:relative;margin-bottom:28px;padding-right:64px}
 .ev:before{content:"";position:absolute;left:-28px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--red2);box-shadow:0 0 12px var(--red2)}
 .ev small{color:var(--red2);font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:12px}
 .ev h3{font:400 28px 'Pirata One',serif;margin:2px 0 6px;color:#fff}
 .ev p{margin:0 0 10px;white-space:pre-wrap}
-/* yearbook */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
 .pol{position:relative;aspect-ratio:3/4;background:#111;border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .pol img{width:100%;height:100%;object-fit:cover;filter:grayscale(1);transition:.4s}
@@ -55,25 +61,18 @@ img.m,video.m{width:100%;display:block;border-radius:6px;background:#000;max-hei
 .nm{position:absolute;left:0;right:0;bottom:0;padding:30px 12px 10px;background:linear-gradient(transparent,#000 85%)}
 .nm b{display:block;font:400 20px 'Pirata One',serif;color:#fff}
 .nm i{font-family:'Cormorant Garamond',serif;font-size:16px;color:var(--silver)}
-.pol .x,.tile .x{position:absolute;top:6px;right:6px;z-index:2;float:none}
-/* vault */
 .mas{columns:2 180px;column-gap:12px}
 .tile{position:relative;break-inside:avoid;margin-bottom:12px;background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .tile img,.tile video{width:100%;display:block;cursor:zoom-in}
-.tile div{padding:8px 10px;font-size:13px}
-/* wall */
+.tile div.cap{padding:8px 10px;font-size:13px}
 .notes{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
-.post{background:#d9dbe0;color:#111;border-radius:3px;padding:16px;box-shadow:0 8px 20px #000;transform:rotate(-1deg)}
+.post{position:relative;background:#d9dbe0;color:#111;border-radius:3px;padding:16px;box-shadow:0 8px 20px #000;transform:rotate(-1deg)}
 .post:nth-child(3n+2){background:#cdbcbc;transform:rotate(1.2deg)}
 .post:nth-child(3n){background:#bfc2c9;transform:rotate(-.4deg)}
 .post b{color:#7a0b14;font-family:'Pirata One',serif;font-weight:400;font-size:22px}
 .post p{margin:4px 0 0;white-space:pre-wrap;font-family:'Cormorant Garamond',serif;font-size:19px;line-height:1.3}
 #lb{position:fixed;inset:0;background:rgba(0,0,0,.94);display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
 #lb img{max-width:100%;max-height:100%;border-radius:6px}
-.hero{position:relative;overflow:hidden}
-.hero>:not(#hs){position:relative}
-#hs{position:absolute;inset:0}
-#hs img{position:absolute;inset:0;width:100%;max-width:none;height:100%;object-fit:cover;filter:grayscale(1) brightness(.3);transition:opacity 1.4s;margin:0}
 #pre{position:fixed;inset:0;z-index:50;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;transition:opacity .6s}
 #pre b{font:400 54px 'Pirata One',serif;letter-spacing:.12em;color:var(--silver);animation:pu 1.2s ease-in-out infinite alternate}
 #pre span{color:var(--red2);font-size:13px}
@@ -88,166 +87,547 @@ img.m,video.m{width:100%;display:block;border-radius:6px;background:#000;max-hei
 .cov b{color:var(--red2);letter-spacing:.15em;font-size:13px}
 .bkn{display:flex;gap:12px;align-items:center}
 .mt{text-align:center}
-.mc{width:min(100%,240px);margin:10px auto 18px;min-height:260px;display:flex;flex-direction:column;justify-content:center}
+.mc{width:min(100%,250px);margin:10px auto 18px;min-height:270px;display:flex;flex-direction:column;justify-content:center;align-items:center}
 .shuf{font:400 38px 'Pirata One',serif;color:var(--red2);margin:0}
 iframe.m{width:100%;display:block;border-radius:6px}
-.lg{font:400 64px 'Pirata One',serif;margin:0;color:#d9dbe0;letter-spacing:.04em;text-shadow:0 2px 14px #000}
-.lg i{color:#e5222f;font-style:normal}
+.ft-wrap{margin-top:46px;padding-top:22px;border-top:1px solid #18181b;text-align:center}
+.ft-sig{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:18px;color:var(--silver);letter-spacing:.03em;margin:0 0 8px}
+.ft-badge{display:inline-flex;align-items:center;gap:8px;padding:5px 14px;border:1px solid #2b1215;border-radius:99px;background:linear-gradient(180deg,#14080a,#0a0a0c);font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--red2);box-shadow:0 0 18px rgba(179,18,31,.15)}
+.ft-badge span{color:var(--silver)}
+.heart-pop{font-size:44px;line-height:1;margin-bottom:6px;animation:heartbeat .8s ease-in-out infinite;filter:drop-shadow(0 0 14px rgba(229,34,47,.75))}
+@keyframes heartbeat{0%,100%{transform:scale(1)}30%{transform:scale(1.28)}60%{transform:scale(1.08)}}
+.confetti{position:fixed;width:9px;height:9px;top:45%;left:50%;pointer-events:none;z-index:60;border-radius:2px;animation:burst 1.15s cubic-bezier(.16,.88,.34,1) forwards}
+@keyframes burst{0%{transform:translate(0,0) rotate(0deg) scale(1);opacity:1}100%{transform:translate(var(--tx),var(--ty)) rotate(540deg) scale(.4);opacity:0}}
+.adm-box{background:#0c0c0e;border:1px solid #2c1417;border-radius:12px;padding:14px;margin-bottom:22px}
+.adm-box h4{margin:0 0 10px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--red2)}
+.soc-row{display:grid;grid-template-columns:1fr 1.6fr auto;gap:6px;margin-bottom:8px}
+#ed-mod{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:40;padding:16px}
+#ed-mod form{width:min(100%,440px);margin:0}
 </style>
 </head>
 <body>
 <div id="pre"><b>DHILHAAR</b><span>Loading memories…</span></div>
 <header class="hero"><div id="hs"></div>
-<h1 class="lg"><i>D</i>hilhaar</h1>
+<b style="font-size:44px;letter-spacing:.12em;color:#fff;display:block">DHILHAAR</b>
 <p id="tg">Memories we’ll always carry</p>
-<b>BATCH 2027–28</b><br>
-<a class="ig" id="ig" href="#" target="_blank" rel="noopener" hidden>Instagram</a>
+<b>BATCH VAULT</b>
+<div class="soc-bar" id="soc-bar"></div>
 </header>
-<nav>
-<a href="#journey">Journey</a><a href="#yearbook">Batchmates</a><a href="#vault">Archive</a><a href="#book">Yearbook</a><a href="#wall">Wall</a><a href="#match">Match</a>
+<nav id="nav">
+<a href="#journey" class="on">Journey</a>
+<a href="#yearbook">Yearbook</a>
+<a href="#vault">Vault</a>
+<a href="#wall">Wall</a>
+<a href="#book">Flipbook</a>
+<a href="#moments">Moments</a>
+<a href="#admin">Admin</a>
 </nav>
 <main>
-<section id="journey"></section><section id="yearbook"></section><section id="vault"></section><section id="wall"></section><section id="book"></section><section id="match"></section>
-<footer class="note" style="text-align:center;margin-top:40px">BATCH 2027–28 · All memories are preserved forever 🩸<br><a id="adm" href="#" style="color:#666">Admin login</a><form id="lg" hidden style="max-width:300px;margin:10px auto"><input type="email" placeholder="Admin email"><input type="password" placeholder="Password"><button>Login</button><span id="lgm"></span></form></footer>
+<section id="journey" class="on">
+<h2>Our Journey</h2>
+<p class="sub">Every chapter, milestone &amp; late bell</p>
+<form id="f-j" style="display:none">
+<input name="date" placeholder="Date / Phase (e.g. Aug 2024)" required>
+<input name="title" placeholder="Milestone title" required>
+<textarea name="body" placeholder="What happened…"></textarea>
+<input type="file" name="media" accept="image/*,video/*">
+<button>Add to Journey</button>
+</form>
+<div class="tl" id="tl"></div>
+</section>
+
+<section id="yearbook">
+<h2>Yearbook</h2>
+<p class="sub">Hover or tap a portrait to bring the color back</p>
+<form id="f-y" style="display:none">
+<input name="name" placeholder="Name" required>
+<input name="tag" placeholder="Nickname / role / quote">
+<input type="file" name="photo" accept="image/*">
+<button>Add Member</button>
+</form>
+<div class="grid" id="yg"></div>
+</section>
+
+<section id="vault">
+<h2>Media Vault</h2>
+<p class="sub">Photos &amp; clips — click any photo to zoom</p>
+<div class="chips" id="v-chips"></div>
+<form id="f-v" style="display:none">
+<input name="cap" placeholder="Caption or album tag">
+<input type="file" name="files" accept="image/*,video/*" multiple required>
+<button>Upload to Vault</button>
+</form>
+<div class="mas" id="vg"></div>
+</section>
+
+<section id="wall">
+<h2>Memory Wall</h2>
+<p class="sub">Notes, inside jokes &amp; things we never want to forget</p>
+<form id="f-w">
+<input name="who" placeholder="Your name (or Anonymous)">
+<textarea name="msg" placeholder="Drop a memory or note…" required></textarea>
+<button>Pin Note</button>
+</form>
+<div class="notes" id="wg"></div>
+</section>
+
+<section id="book">
+<h2>Flipbook</h2>
+<p class="sub">Turn the pages of our batch story</p>
+<div class="bk">
+<div id="pgw"></div>
+<div class="bkn">
+<button id="prev">← Prev</button>
+<span id="pnum" class="note"></span>
+<button id="next">Next →</button>
+</div>
+</div>
+</section>
+
+<section id="moments">
+<h2>Random Moments</h2>
+<p class="sub">Spin the batch wheel and see what comes up</p>
+<div class="mt">
+<div class="mc" id="mc"><p class="note">Hit spin for a memory</p></div>
+<button id="spin">Spin a Memory</button>
+</div>
+</section>
+
+<section id="admin">
+<h2>Admin</h2>
+<p class="sub" id="adm-st">Checking sign-in status…</p>
+<form id="f-login">
+<input type="email" name="email" placeholder="Admin email" required>
+<input type="password" name="pass" placeholder="Password" required>
+<button>Sign In</button>
+</form>
+<div id="adm-panel" style="display:none">
+<div class="adm-box">
+<h4>Hero Tagline</h4>
+<div class="soc-row" style="grid-template-columns:1fr auto">
+<input id="adm-tg" placeholder="Tagline text">
+<button type="button" id="save-tg">Save Tagline</button>
+</div>
+</div>
+<div class="adm-box">
+<h4>Social Links</h4>
+<div id="adm-socs"></div>
+<div class="soc-row">
+<input id="soc-label" placeholder="Label (e.g. Instagram)">
+<input id="soc-url" placeholder="https://...">
+<button type="button" id="add-soc">Add</button>
+</div>
+</div>
+<button id="logout" type="button">Sign Out</button>
+</div>
+</section>
 </main>
-<div id="lb"><img alt=""></div>
+<div id="lb" onclick="this.style.display='none'"><img alt=""></div>
+
+<div id="ed-mod" onclick="if(event.target===this)closeEd()">
+<form id="f-ed">
+<h3 style="margin:0 0 6px;color:#fff;font-family:'Pirata One',serif;font-weight:400;font-size:26px">Edit Item</h3>
+<div id="ed-fields"></div>
+<div style="display:flex;gap:8px;margin-top:6px">
+<button type="submit">Save Changes</button>
+<button type="button" onclick="closeEd()" style="background:#222">Cancel</button>
+</div>
+</form>
+</div>
+
+<footer class="ft-wrap">
+<p class="ft-sig">Crafted with late-night laughs &amp; lifelong bonds</p>
+<div class="ft-badge"><span>DHILHAAR</span> &bull; Batch Vault</div>
+</footer>
 <script>
-const CFG={
-journey:{t:'The Journey',s:'Our story, one chapter at a time.',f:[['title','Title'],['date','When (e.g. Orientation Day · Aug 2027)'],['text','What happened?',1]],media:1,btn:'Add to the journey',asc:1},
-yearbook:{t:'The Batchmates',s:'The faces behind Batch 2027–28.',f:[['name','Name'],['caption','Caption']],media:1,img:1,btn:'Add to the yearbook'},
-vault:{t:'The Archive',s:'Fleeting moments, frozen in time.',f:[['caption','Caption'],['cat','Category (e.g. Fest, Trip, Class)']],media:1,btn:'Add to the vault'},
-wall:{t:'Message Wall of Reflection',s:'Leave a note for the batch. Notes appear after admin approval.',f:[['name','Your name'],['text','Write something…',1]],btn:'Post on the wall'}
+const firebaseConfig = {
+  apiKey: "YOUR_API_KEY",
+  authDomain: "YOUR_PROJECT.firebaseapp.com",
+  projectId: "YOUR_PROJECT_ID",
+  storageBucket: "YOUR_PROJECT.appspot.com",
+  messagingSenderId: "YOUR_SENDER_ID",
+  appId: "YOUR_APP_ID"
 };
-const DATA={},st={db:undefined,assets:undefined,admin:false};
-const $=s=>document.querySelector(s);
-function h(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
-const okUrl=u=>typeof u==='string'&&u.startsWith('data:image/');
-function media(d,cls){
-  if(d.mtype==='yt'&&/^[\w-]{11}$/.test(d.media||'')){const f=h('iframe','m');f.src='https://www.youtube.com/embed/'+d.media;f.allowFullscreen=true;f.style.aspectRatio='16/9';f.style.border=0;return f}
-  if(!okUrl(d.media))return null;
-  const i=h('img',cls||'m');i.src=d.media;i.loading='lazy';i.alt=d.caption||d.title||'';
-  i.onclick=()=>{const lb=$('#lb');lb.firstElementChild.src=d.media;lb.style.display='flex'};return i;
-}
-function card(k,d){
-  let e;
-  if(k==='journey'){e=h('div','ev');if(d.date)e.append(h('small',0,d.date));e.append(h('h3',0,d.title||''));if(d.text)e.append(h('p',0,d.text));const m=media(d);if(m)e.append(m)}
-  else if(k==='yearbook'){e=h('div','pol');const m=media(d,'');if(m)e.append(m);else e.append(h('div','ini',(d.name||'?').split(/\s+/).map(w=>w[0]).join('').slice(0,3).toUpperCase()));const o=h('div','nm');o.append(h('b',0,d.name||''));if(d.caption)o.append(h('i',0,d.caption));e.append(o)}
-  else if(k==='vault'){e=h('div','tile');const m=media(d,'');if(m)e.append(m);if(d.caption)e.append(h('div',0,d.caption))}
-  else{e=h('div','post');e.append(h('b',0,d.name||'Someone'),h('p',0,d.text||''));}
-  if(st.admin){const x=h('button','x','✕');x.title='Delete';x.onclick=()=>{if(x.dataset.s){st.db.doc(k+'/'+d.id).delete()}else{x.dataset.s=1;x.textContent='Sure?';setTimeout(()=>{x.textContent='✕';delete x.dataset.s},3000)}};e.prepend(x)}
-  if(st.admin&&!d.ok){const a=h('button',0,'Approve');a.type='button';a.onclick=()=>st.db.doc(k+'/'+d.id).update({ok:true});e.append(h('p','note','Pending approval'),a)}
-  return e;
-}
-function build(k){
-  const c=CFG[k],sec=$('#'+k);sec.replaceChildren(h('h2',0,c.t),h('p','sub',c.s));
-  const form=h('form'),inp={};
-  c.f.forEach(([n,p,ta])=>{const i=h(ta?'textarea':'input');i.placeholder=p;i.maxLength=ta?1500:120;inp[n]=i;form.append(i)});
-  let file;
-  if(c.media){file=h('input');file.type='file';file.accept='image/*';form.append(file);if(!c.img){const v=h('input');v.placeholder='YouTube video link (optional)';v.id='v-'+k;form.append(v)}}
-  const b=h('button',0,c.btn),msg=h('div','note');b.type='submit';form.append(b,msg);
-  form.onsubmit=async ev=>{
-    ev.preventDefault();const row={ts:Date.now(),ok:!!st.admin};let any=false;
-    for(const n in inp){row[n]=inp[n].value.trim();if(row[n])any=true}
-    const f=file&&file.files[0];const vu=($('#v-'+k)||{}).value||'';const ym=vu.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/);if(!any&&!f&&!ym){msg.textContent='Add something first.';return}
-    b.disabled=true;msg.textContent=f?'Uploading… please wait':'Posting…';
-    try{
-      if(f){row.media=await shrink(f);row.mtype='image';if(row.media.length>950000)throw new Error('Photo too big, try another.')}else if(ym){row.media=ym[1];row.mtype='yt'}
-      await st.db.collection(k).add(row);form.reset();msg.textContent=st.admin?'Posted ✓':'Sent! It will appear after admin approval.';
-    }catch(e){msg.textContent='Could not post: '+(e&&e.message||'try again')}
-    b.disabled=false;
-  };
-  form.id='f-'+k;form.hidden=true;
-  const list=h('div',{journey:'tl',yearbook:'grid',vault:'mas',wall:'notes'}[k]);list.id='l-'+k;
-  const ch=h('div','chips');ch.id='chips';
-  sec.append(form,...(k==='vault'?[ch]:[]),h('div','note empty','Loading…'),list);
-  sec.querySelector('.empty').id='e-'+k;
-}
-function render(k){
-  const l=$('#l-'+k),e=$('#e-'+k);let rows=DATA[k]||[];
-  if(k==='vault'){
-    const cats=['All',...new Set(rows.map(r=>r.cat).filter(Boolean))];
-    if(!cats.includes(st.cat))st.cat='All';
-    const c=$('#chips');
-    c.replaceChildren(...cats.map(n=>{const b=h('button',n===st.cat?'on':'',n);b.type='button';b.onclick=()=>{st.cat=n;render('vault')};return b}));
-    const s=h('button',st.old?'':'on',st.old?'Oldest first':'Newest first');s.type='button';s.onclick=()=>{st.old=!st.old;render('vault')};c.append(s);
-    rows=rows.filter(r=>st.cat==='All'||r.cat===st.cat);if(st.old)rows=[...rows].reverse();
-  }
-  rows=rows.filter(r=>st.admin||r.ok);
-  l.replaceChildren(...rows.map(d=>card(k,d)));
-  e.textContent=rows.length?'':'Nothing here yet. Be the first to add a memory.';e.hidden=!!rows.length;
-}
-function route(){
-  const k=['journey','yearbook','vault','book','wall','match'].includes(location.hash.slice(1))?location.hash.slice(1):'journey';
-  document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===k));
-  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+k));
-}
-function setIg(url){const a=$('#ig');if(/^https:\/\//.test(url||'')){a.href=url;a.hidden=false}}
-function igAdmin(){
-  const w=h('form','igadm');const i=h('input');i.placeholder='Paste your Instagram profile link (https://…)';const b=h('button',0,'Save Instagram link');b.type='submit';
-  w.append(i,b);w.onsubmit=e=>{e.preventDefault();if(/^https:\/\//.test(i.value.trim())){st.db.doc('settings/main').set({ig:i.value.trim(),ok:true});i.value=''}};
-  $('#vault').querySelector('.sub').after(h('p','note igadm','Admin: set the Instagram button shown on top.'),w);
-}
-document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#lb').style.display='none'});
-$('#lb').onclick=()=>{$('#lb').style.display='none'};
-function pages(){return ['cover',...(DATA.yearbook||[])]}
-function renderBook(){
-  const el=$('#pgw');if(!el)return;const P=pages();st.pg=Math.max(0,Math.min(st.pg||0,P.length-1));const p=P[st.pg];let e;
-  if(p==='cover'){e=h('div','pg fl');const c=h('div','cov');c.append(h('b',0,'BATCH 2027–28'),h('h3',0,'Dhilhaar'),h('p','note','Tap Next to flip the pages'));e.append(c)}
-  else{e=card('yearbook',p);e.classList.add('pg','fl')}
-  el.replaceChildren(e);$('#pgn').textContent=(st.pg+1)+' / '+P.length;
-}
-function buildBook(){
-  const s=$('#book');const w=h('div','bk'),pw=h('div');pw.id='pgw';
-  const nv=h('div','bkn'),a=h('button',0,'← Back'),n=h('button',0,'Next →'),c=h('span','note','1 / 1');c.id='pgn';a.type=n.type='button';
-  a.onclick=()=>{st.pg=(st.pg||0)-1;renderBook()};n.onclick=()=>{st.pg=(st.pg||0)+1;renderBook()};
-  nv.append(a,c,n);w.append(pw,nv);s.replaceChildren(h('h2',0,'The Yearbook'),h('p','sub','Flip through the pages of our shared journey.'),w);renderBook();
-}
-function buildMatch(){
-  const s=$('#match');const w=h('div','mt'),box=h('div','mc'),b=h('button',0,'Find my match');b.type='button';
-  const msg=['Written in the stars, and on the back bench.','The one who shares your snacks.','Your partner for every bunk.'];
-  const pick=()=>{const P=DATA.yearbook||[];return P[Math.floor(Math.random()*P.length)]};
-  b.onclick=()=>{if(!(DATA.yearbook||[]).length){box.textContent='Add batchmates first.';return}b.disabled=true;let n=0;
-    const t=setInterval(()=>{box.replaceChildren(h('h3','shuf',pick().name||'?'));if(++n>14){clearInterval(t);box.replaceChildren(card('yearbook',pick()),h('p','note',msg[Math.floor(Math.random()*msg.length)]));b.disabled=false;b.textContent='Try again'}},110)};
-  w.append(box,b);s.replaceChildren(h('h2',0,'Find Your Match'),h('p','sub','Who’s your classmate soulmate?'),w);
-}
-let hi=0;
-function heroSlides(){const im=(DATA.vault||[]).filter(d=>d.mtype!=='video'&&okUrl(d.media)).slice(0,5);hi=0;
-  $('#hs').replaceChildren(...im.map((d,i)=>{const x=h('img');x.src=d.media;x.alt='';x.style.opacity=i?0:1;return x}))}
-const LINES=['Memories we’ll always carry','One class. One family. Forever.','Every bench held a story.'];let li=0;
-setInterval(()=>{li=(li+1)%LINES.length;$('#tg').textContent=LINES[li];const a=[...$('#hs').children];if(a.length>1){hi=(hi+1)%a.length;a.forEach((x,i)=>x.style.opacity=i===hi?1:0)}},4000);
-setTimeout(()=>{const p=$('#pre');p.style.opacity=0;setTimeout(()=>p.remove(),700)},1400);
-Object.keys(CFG).forEach(build);buildBook();buildMatch();route();addEventListener('hashchange',route);
-function shrink(f){return new Promise((ok,no)=>{const i=new Image(),u=URL.createObjectURL(f);i.onload=()=>{const k=Math.min(1,900/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.72))};i.onerror=()=>no(new Error('Could not read photo'));i.src=u})}
-const firebaseConfig={
-  apiKey:"AIzaSyDBaqrTxvzdH0QRvIFkin75ysfrzY2nRjo",
-  authDomain:"dhilhaar.firebaseapp.com",
-  projectId:"dhilhaar",
-  storageBucket:"dhilhaar.firebasestorage.app",
-  messagingSenderId:"77417034875",
-  appId:"1:77417034875:web:1039dd13ef6989a5471ede"
-};
+
 firebase.initializeApp(firebaseConfig);
-const fdb=firebase.firestore();st.db=fdb;
-let unsubs=[];
-function sub(){
-  unsubs.forEach(f=>f());unsubs=[];
-  Object.keys(CFG).forEach(k=>{
-    $('#f-'+k).hidden=false;
-    let q=fdb.collection(k);if(!st.admin)q=q.where('ok','==',true);
-    unsubs.push(q.onSnapshot(s=>{
-      DATA[k]=s.docs.map(d=>({id:d.id,...d.data()})).sort((x,y)=>CFG[k].asc?x.ts-y.ts:y.ts-x.ts);
-      render(k);if(k==='yearbook')renderBook();if(k==='vault')heroSlides();
-    },()=>{$('#e-'+k).textContent='Could not load right now.'}));
+const db = firebase.firestore();
+const auth = firebase.auth();
+const CLOUD_NAME = "YOUR_CLOUD_NAME";
+const UPLOAD_PRESET = "YOUR_UPLOAD_PRESET";
+
+const esc = s => String(s || "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+const isVid = u => /\.(mp4|webm|mov|m4v)(\?|$)/i.test(u || "") || String(u || "").includes("/video/upload/");
+
+let isAdmin = false;
+let state = {
+  tagline: "Memories we’ll always carry",
+  socials: [],
+  journey: [],
+  yearbook: [],
+  vault: [],
+  wall: []
+};
+let activeChip = "All";
+let bookPage = 0;
+let editCtx = null;
+
+setTimeout(() => {
+  const pre = document.getElementById("pre");
+  if (pre) { pre.style.opacity = "0"; setTimeout(() => pre.remove(), 600); }
+}, 500);
+
+document.querySelectorAll("nav a").forEach(a => {
+  a.addEventListener("click", e => {
+    e.preventDefault();
+    const id = a.getAttribute("href").slice(1);
+    document.querySelectorAll("nav a").forEach(x => x.classList.toggle("on", x === a));
+    document.querySelectorAll("main section").forEach(s => s.classList.toggle("on", s.id === id));
+    if (id === "book") renderBook();
   });
-  unsubs.push(fdb.doc('settings/main').onSnapshot(s=>{const d=s.exists?s.data():null;setIg(d&&d.ig)},()=>{}));
-}
-firebase.auth().onAuthStateChanged(u=>{
-  st.admin=!!u;sub();$('#adm').textContent=u?'Admin logout':'Admin login';
-  document.querySelectorAll('.igadm').forEach(e=>e.remove());if(u)igAdmin();
 });
-$('#adm').onclick=e=>{e.preventDefault();if(firebase.auth().currentUser){firebase.auth().signOut();return}$('#lg').hidden=!$('#lg').hidden};
-$('#lg').onsubmit=e=>{e.preventDefault();const [m,p]=$('#lg').querySelectorAll('input');
-  firebase.auth().signInWithEmailAndPassword(m.value.trim(),p.value).then(()=>{$('#lg').hidden=true}).catch(()=>{$('#lgm').textContent='Wrong email or password'})};
+
+async function uploadFile(file) {
+  const fd = new FormData();
+  fd.append("file", file);
+  fd.append("upload_preset", UPLOAD_PRESET);
+  const type = file.type.startsWith("video/") ? "video" : "image";
+  const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUD_NAME}/${type}/upload`, { method: "POST", body: fd });
+  const data = await res.json();
+  if (!res.ok || !data.secure_url) throw new Error(data.error?.message || "Upload failed");
+  return data.secure_url;
+}
+
+function celebrate() {
+  const colors = ["#e5222f","#d9dbe0","#ff6b6b","#ffd166"];
+  for (let i = 0; i < 24; i++) {
+    const el = document.createElement("div");
+    el.className = "confetti";
+    const ang = (Math.PI * 2 * i) / 24 + (Math.random() - .5) * .4;
+    const dist = 70 + Math.random() * 140;
+    el.style.background = colors[i % colors.length];
+    el.style.setProperty("--tx", Math.cos(ang) * dist + "px");
+    el.style.setProperty("--ty", Math.sin(ang) * dist + "px");
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 1200);
+  }
+}
+
+function renderHero() {
+  document.getElementById("tg").textContent = state.tagline || "Memories we’ll always carry";
+  const bar = document.getElementById("soc-bar");
+  bar.innerHTML = (state.socials || []).map(s =>
+    `<a class="ig" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.label)}</a>`
+  ).join("");
+  const hs = document.getElementById("hs");
+  const imgs = state.vault.filter(v => !isVid(v.url)).slice(0, 6);
+  if (!imgs.length) { hs.innerHTML = ""; return; }
+  hs.innerHTML = imgs.map((v, i) =>
+    `<img src="${esc(v.url)}" style="opacity:${i === 0 ? .35 : 0}" alt="">`
+  ).join("");
+}
+
+setInterval(() => {
+  const els = document.querySelectorAll("#hs img");
+  if (els.length < 2) return;
+  let cur = [...els].findIndex(el => parseFloat(el.style.opacity) > .1);
+  if (cur < 0) cur = 0;
+  els[cur].style.opacity = "0";
+  els[(cur + 1) % els.length].style.opacity = ".35";
+}, 4200);
+
+function ctrls(col, id) {
+  if (!isAdmin) return "";
+  return `<div class="adm-ctrls">
+    <button type="button" class="ed" onclick="openEd('${col}','${id}')">Edit</button>
+    <button type="button" class="x" onclick="delItem('${col}','${id}')">✕</button>
+  </div>`;
+}
+
+function renderJourney() {
+  const el = document.getElementById("tl");
+  if (!state.journey.length) { el.innerHTML = `<p class="empty">No milestones added yet.</p>`; return; }
+  el.innerHTML = state.journey.map(item => `
+    <div class="ev">
+      ${ctrls("journey", item.id)}
+      <small>${esc(item.date)}</small>
+      <h3>${esc(item.title)}</h3>
+      ${item.body ? `<p>${esc(item.body)}</p>` : ""}
+      ${item.media ? (isVid(item.media)
+        ? `<video class="m" src="${esc(item.media)}" controls playsinline></video>`
+        : `<img class="m" src="${esc(item.media)}" alt="" onclick="zoomImg('${esc(item.media)}')">`) : ""}
+    </div>
+  `).join("");
+}
+
+function renderYearbook() {
+  const el = document.getElementById("yg");
+  if (!state.yearbook.length) { el.innerHTML = `<p class="empty">No members added yet.</p>`; return; }
+  el.innerHTML = state.yearbook.map(m => {
+    const init = esc((m.name || "?").trim()[0] || "?").toUpperCase();
+    return `<div class="pol">
+      ${ctrls("yearbook", m.id)}
+      ${m.photo ? `<img src="${esc(m.photo)}" alt="${esc(m.name)}" onclick="zoomImg('${esc(m.photo)}')">` : `<div class="ini">${init}</div>`}
+      <div class="nm"><b>${esc(m.name)}</b>${m.tag ? `<i>${esc(m.tag)}</i>` : ""}</div>
+    </div>`;
+  }).join("");
+}
+
+function renderVault() {
+  const chipsEl = document.getElementById("v-chips");
+  const tags = ["All", ...new Set(state.vault.map(v => (v.cap || "").trim()).filter(Boolean))];
+  if (!tags.includes(activeChip)) activeChip = "All";
+  chipsEl.innerHTML = tags.map(t =>
+    `<button type="button" class="${t === activeChip ? "on" : ""}" onclick="setChip('${esc(t)}')">${esc(t)}</button>`
+  ).join("");
+
+  const list = activeChip === "All" ? state.vault : state.vault.filter(v => (v.cap || "").trim() === activeChip);
+  const el = document.getElementById("vg");
+  if (!list.length) { el.innerHTML = `<p class="empty">No media in this view.</p>`; return; }
+  el.innerHTML = list.map(v => `
+    <div class="tile">
+      ${ctrls("vault", v.id)}
+      ${isVid(v.url)
+        ? `<video src="${esc(v.url)}" controls playsinline></video>`
+        : `<img src="${esc(v.url)}" alt="" onclick="zoomImg('${esc(v.url)}')">`}
+      ${v.cap ? `<div class="cap">${esc(v.cap)}</div>` : ""}
+    </div>
+  `).join("");
+}
+
+function setChip(t) { activeChip = t; renderVault(); }
+
+function renderWall() {
+  const el = document.getElementById("wg");
+  if (!state.wall.length) { el.innerHTML = `<p class="empty">No notes yet. Pin the first one!</p>`; return; }
+  el.innerHTML = state.wall.map(w => `
+    <div class="post">
+      ${isAdmin ? `<div class="adm-ctrls"><button type="button" class="x" onclick="delItem('wall','${w.id}')">✕</button></div>` : ""}
+      <b>${esc(w.who || "Anonymous")}</b>
+      <p>${esc(w.msg)}</p>
+    </div>
+  `).join("");
+}
+
+function getBookPages() {
+  const pages = [{ type: "cover" }];
+  state.journey.forEach(j => pages.push({ type: "journey", item: j }));
+  state.vault.filter(v => !isVid(v.url)).slice(0, 12).forEach(v => pages.push({ type: "photo", item: v }));
+  state.wall.slice(0, 10).forEach(w => pages.push({ type: "note", item: w }));
+  return pages;
+}
+
+function renderBook() {
+  const pages = getBookPages();
+  if (bookPage >= pages.length) bookPage = 0;
+  if (bookPage < 0) bookPage = pages.length - 1;
+  const p = pages[bookPage];
+  let inner = "";
+  if (p.type === "cover") {
+    inner = `<div class="cov"><b>BATCH MEMORY BOOK</b><h3>DHILHAAR</h3><p class="note" style="margin-top:10px">${esc(state.tagline)}</p></div>`;
+  } else if (p.type === "journey") {
+    inner = `<div style="padding:18px"><small style="color:var(--red2)">${esc(p.item.date)}</small><h3 style="font:400 28px 'Pirata One',serif;color:#fff;margin:4px 0 10px">${esc(p.item.title)}</h3><p style="white-space:pre-wrap;font-size:14px">${esc(p.item.body || "")}</p>${p.item.media && !isVid(p.item.media) ? `<img src="${esc(p.item.media)}" style="width:100%;border-radius:6px;margin-top:10px;max-height:190px;object-fit:cover">` : ""}</div>`;
+  } else if (p.type === "photo") {
+    inner = `<div style="padding:16px;height:100%;display:flex;flex-direction:column;justify-content:center"><img src="${esc(p.item.url)}" style="width:100%;max-height:76%;object-fit:cover;border-radius:6px"><p style="text-align:center;margin-top:10px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:18px">${esc(p.item.cap || "")}</p></div>`;
+  } else {
+    inner = `<div style="padding:22px;height:100%;display:flex;flex-direction:column;justify-content:center"><b style="color:var(--red2);font-family:'Pirata One',serif;font-size:24px;margin-bottom:8px">${esc(p.item.who || "Anonymous")}</b><p style="white-space:pre-wrap;font-family:'Cormorant Garamond',serif;font-size:21px">${esc(p.item.msg)}</p></div>`;
+  }
+  const pgw = document.getElementById("pgw");
+  pgw.innerHTML = `<div class="pg fl">${inner}</div>`;
+  document.getElementById("pnum").textContent = `Page ${bookPage + 1} / ${pages.length}`;
+}
+
+document.getElementById("prev").onclick = () => { bookPage--; renderBook(); };
+document.getElementById("next").onclick = () => { bookPage++; renderBook(); };
+
+document.getElementById("spin").onclick = () => {
+  const pool = [
+    ...state.vault.map(v => ({ kind: "vault", item: v })),
+    ...state.wall.map(w => ({ kind: "wall", item: w })),
+    ...state.journey.map(j => ({ kind: "journey", item: j }))
+  ];
+  const mc = document.getElementById("mc");
+  if (!pool.length) { mc.innerHTML = `<p class="empty">Add some memories first!</p>`; return; }
+  mc.innerHTML = `<div class="heart-pop">❤️</div><div class="shuf">DHILHAAR…</div>`;
+  celebrate();
+  setTimeout(() => {
+    const pick = pool[Math.floor(Math.random() * pool.length)];
+    if (pick.kind === "vault") {
+      mc.innerHTML = isVid(pick.item.url)
+        ? `<video src="${esc(pick.item.url)}" controls autoplay playsinline style="width:100%;border-radius:8px;max-height:240px"></video><p class="note" style="margin-top:8px">${esc(pick.item.cap || "")}</p>`
+        : `<img src="${esc(pick.item.url)}" onclick="zoomImg('${esc(pick.item.url)}')" style="width:100%;border-radius:8px;max-height:240px;object-fit:cover;cursor:zoom-in"><p class="note" style="margin-top:8px">${esc(pick.item.cap || "")}</p>`;
+    } else if (pick.kind === "wall") {
+      mc.innerHTML = `<div class="post" style="width:100%;transform:none"><b>${esc(pick.item.who || "Anonymous")}</b><p>${esc(pick.item.msg)}</p></div>`;
+    } else {
+      mc.innerHTML = `<div style="background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;width:100%"><small style="color:var(--red2)">${esc(pick.item.date)}</small><h3 style="font:400 24px 'Pirata One',serif;color:#fff;margin:4px 0">${esc(pick.item.title)}</h3><p style="font-size:14px">${esc(pick.item.body || "")}</p></div>`;
+    }
+  }, 650);
+};
+
+function zoomImg(src) {
+  const lb = document.getElementById("lb");
+  lb.querySelector("img").src = src;
+  lb.style.display = "flex";
+}
+
+window.delItem = async (col, id) => {
+  if (!isAdmin || !confirm("Delete this item?")) return;
+  await db.collection(col).doc(id).delete();
+};
+
+window.openEd = (col, id) => {
+  if (!isAdmin) return;
+  const item = (state[col] || []).find(x => x.id === id);
+  if (!item) return;
+  editCtx = { col, id };
+  const fields = document.getElementById("ed-fields");
+  if (col === "journey") {
+    fields.innerHTML = `<input name="date" value="${esc(item.date)}" required><input name="title" value="${esc(item.title)}" required><textarea name="body">${esc(item.body || "")}</textarea>`;
+  } else if (col === "yearbook") {
+    fields.innerHTML = `<input name="name" value="${esc(item.name)}" required><input name="tag" value="${esc(item.tag || "")}">`;
+  } else if (col === "vault") {
+    fields.innerHTML = `<input name="cap" value="${esc(item.cap || "")}">`;
+  }
+  document.getElementById("ed-mod").style.display = "flex";
+};
+
+function closeEd() { document.getElementById("ed-mod").style.display = "none"; editCtx = null; }
+
+document.getElementById("f-ed").onsubmit = async e => {
+  e.preventDefault();
+  if (!editCtx || !isAdmin) return;
+  const fd = new FormData(e.target);
+  const data = Object.fromEntries(fd.entries());
+  await db.collection(editCtx.col).doc(editCtx.id).update(data);
+  closeEd();
+};
+
+document.getElementById("f-j").onsubmit = async e => {
+  e.preventDefault();
+  const btn = e.target.querySelector("button"); btn.disabled = true;
+  try {
+    const fd = new FormData(e.target);
+    const file = fd.get("media");
+    const media = file && file.size ? await uploadFile(file) : "";
+    await db.collection("journey").add({
+      date: fd.get("date"), title: fd.get("title"), body: fd.get("body"), media, createdAt: Date.now()
+    });
+    e.target.reset();
+  } catch (err) { alert(err.message); }
+  btn.disabled = false;
+};
+
+document.getElementById("f-y").onsubmit = async e => {
+  e.preventDefault();
+  const btn = e.target.querySelector("button"); btn.disabled = true;
+  try {
+    const fd = new FormData(e.target);
+    const file = fd.get("photo");
+    const photo = file && file.size ? await uploadFile(file) : "";
+    await db.collection("yearbook").add({
+      name: fd.get("name"), tag: fd.get("tag"), photo, createdAt: Date.now()
+    });
+    e.target.reset();
+  } catch (err) { alert(err.message); }
+  btn.disabled = false;
+};
+
+document.getElementById("f-v").onsubmit = async e => {
+  e.preventDefault();
+  const btn = e.target.querySelector("button"); btn.disabled = true;
+  try {
+    const fd = new FormData(e.target);
+    const cap = fd.get("cap");
+    const files = [...fd.getAll("files")].filter(f => f.size);
+    for (const f of files) {
+      const url = await uploadFile(f);
+      await db.collection("vault").add({ url, cap, createdAt: Date.now() });
+    }
+    e.target.reset();
+  } catch (err) { alert(err.message); }
+  btn.disabled = false;
+};
+
+document.getElementById("f-w").onsubmit = async e => {
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  await db.collection("wall").add({
+    who: fd.get("who").trim() || "Anonymous", msg: fd.get("msg").trim(), createdAt: Date.now()
+  });
+  e.target.reset();
+};
+
+document.getElementById("f-login").onsubmit = async e => {
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  try { await auth.signInWithEmailAndPassword(fd.get("email"), fd.get("pass")); }
+  catch (err) { alert(err.message); }
+};
+
+document.getElementById("logout").onclick = () => auth.signOut();
+
+document.getElementById("save-tg").onclick = async () => {
+  const val = document.getElementById("adm-tg").value.trim();
+  await db.collection("config").doc("site").set({ tagline: val }, { merge: true });
+  alert("Tagline saved");
+};
+
+document.getElementById("add-soc").onclick = async () => {
+  const label = document.getElementById("soc-label").value.trim();
+  const url = document.getElementById("soc-url").value.trim();
+  if (!label || !url) return;
+  const next = [...(state.socials || []), { label, url }];
+  await db.collection("config").doc("site").set({ socials: next }, { merge: true });
+  document.getElementById("soc-label").value = "";
+  document.getElementById("soc-url").value = "";
+};
+
+window.remSoc = async idx => {
+  const next = (state.socials || []).filter((_, i) => i !== idx);
+  await db.collection("config").doc("site").set({ socials: next }, { merge: true });
+};
+
+function renderAdmSocs() {
+  const el = document.getElementById("adm-socs");
+  el.innerHTML = (state.socials || []).map((s, i) => `
+    <div class="soc-row">
+      <input value="${esc(s.label)}" disabled>
+      <input value="${esc(s.url)}" disabled>
+      <button type="button" class="x" onclick="remSoc(${i})">Remove</button>
+    </div>
+  `).join("");
+}
+
+auth.onAuthStateChanged(user => {
+  isAdmin = !!user;
+  document.getElementById("adm-st").textContent = isAdmin ? `Signed in as ${user.email}` : "Not signed in";
+  document.getElementById("f-login").style.display = isAdmin ? "none" : "grid";
+  document.getElementById("adm-panel").style.display = isAdmin ? "block" : "none";
+  ["f-j", "f-y", "f-v"].forEach(id => {
+    document.getElementById(id).style.display = isAdmin ? "grid" : "none";
+  });
+  renderJourney(); renderYearbook(); renderVault(); renderWall();
+});
+
+db.collection("config").doc("site").onSnapshot(doc => {
+  if (doc.exists) {
+    const d = doc.data();
+    state.tagline = d.tagline || state.tagline;
+    state.socials = d.socials || [];
+  }
+  document.getElementById("adm-tg").value = state.tagline;
+  renderAdmSocs();
+  renderHero();
+});
+
+["journey", "yearbook", "vault", "wall"].forEach(col => {
+  db.collection(col).orderBy("createdAt", "desc").onSnapshot(snap => {
+    state[col] = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    if (col === "journey") renderJourney();
+    if (col === "yearbook") renderYearbook();
+    if (col === "vault") { renderVault(); renderHero(); }
+    if (col === "wall") renderWall();
+  });
+});
 </script>
 </body>
 </html>
